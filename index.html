@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>💖 Napolee & Fareedah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fff5f8; --card:#fff; --pink:#f4a7c0; --dp:#e8799f;
+    --pl:#fce4ee; --pb:#f9c6d8; --text:#3d1f2d; --soft:#9a6878;
+    --glow:0 4px 24px #f4a7c055,0 2px 8px #f4a7c033;
+    --shadow:0 4px 32px #f4a7c028,0 1px 4px #f4a7c018;
+    --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden}
+  body::before{content:'';position:fixed;width:500px;height:500px;top:-130px;right:-130px;border-radius:50%;background:radial-gradient(circle,#fcd4e6,transparent 70%);opacity:.5;pointer-events:none;z-index:0}
+  body::after{content:'';position:fixed;width:400px;height:400px;bottom:-110px;left:-110px;border-radius:50%;background:radial-gradient(circle,#fbe8f0,transparent 70%);opacity:.45;pointer-events:none;z-index:0}
+
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:28px 16px 60px;position:relative;z-index:1;gap:16px}
+.screen.active{display:flex}
+
+/* LOGO */
+.logo{font-family:‘Playfair Display’,serif;font-size:clamp(2rem,8vw,3rem);font-weight:900;background:linear-gradient(135deg,#e8799f,#f4a7c0,#f7c5d6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;line-height:1.15}
+.sub{font-size:.8rem;color:var(–soft);text-align:center;letter-spacing:3px;text-transform:uppercase}
+
+/* CARDS */
+.card{background:var(–card);border:1.5px solid var(–pb);border-radius:var(–r);padding:24px 20px;width:100%;max-width:440px;box-shadow:var(–shadow)}
+.card h2{font-size:.92rem;color:var(–dp);margin-bottom:16px;text-align:center;font-weight:800}
+
+/* INPUTS */
+.lbl{display:block;font-size:.7rem;color:var(–soft);margin-bottom:5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+textarea.ta{width:100%;background:var(–pl);border:1.5px solid var(–pb);border-radius:11px;padding:12px 14px;color:var(–text);font-family:‘Nunito’,sans-serif;font-size:.93rem;font-weight:600;resize:none;min-height:80px;outline:none;transition:border-color .2s;margin-bottom:4px}
+textarea.ta:focus{border-color:var(–dp);box-shadow:var(–glow)}
+textarea.ta::placeholder{color:#c9a0b0}
+
+/* BUTTONS */
+.btn{width:100%;padding:15px;border-radius:13px;border:none;font-family:‘Nunito’,sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .18s;letter-spacing:.3px}
+.bp{background:linear-gradient(135deg,var(–dp),var(–pink));color:#fff;box-shadow:0 4px 18px #e8799f44}
+.bp:active{transform:scale(.97)}
+.bp:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.bo{background:transparent;border:1.5px solid var(–pb)!important;color:var(–soft)}
+.bo:hover{border-color:var(–dp)!important;color:var(–dp)}
+.bg{background:linear-gradient(135deg,#4caf50,#81c784);color:#fff}
+
+/* HOME */
+#home{justify-content:flex-start;padding-top:36px;gap:18px}
+.home-inner{display:flex;flex-direction:column;gap:14px;width:100%;max-width:440px;margin-top:4px}
+
+/* HEADER */
+.home-header{text-align:center;width:100%;max-width:440px}
+.logo-hearts{font-size:2rem;margin:6px 0 4px;line-height:1}
+
+/* RESUME */
+.rbanner{background:linear-gradient(135deg,#fce4ee,#fff0f5);border:2px solid var(–pink);border-radius:16px;padding:18px;width:100%;max-width:440px;text-align:center}
+.rbanner .rb-icon{font-size:1.6rem;margin-bottom:4px}
+.rbanner .rt{font-family:‘Playfair Display’,serif;font-size:1.05rem;font-weight:700;color:var(–dp);margin-bottom:4px}
+.rbanner .rs{font-size:.78rem;color:var(–soft);margin-bottom:14px;line-height:1.6;white-space:pre-line}
+.rbtns{display:flex;gap:10px}
+.rbtns button{flex:1;padding:13px;border-radius:12px;border:none;font-family:‘Nunito’,sans-serif;font-size:.88rem;font-weight:800;cursor:pointer;transition:all .2s}
+.rb-y{background:linear-gradient(135deg,var(–dp),var(–pink));color:#fff;box-shadow:0 3px 14px #e8799f33}
+.rb-n{background:var(–pl);color:var(–dp);border:1.5px solid var(–pb)!important}
+
+/* GUIDE CARD */
+.guide-card{background:var(–card);border:1.5px solid var(–pb);border-radius:var(–r);width:100%;max-width:440px;box-shadow:var(–shadow);overflow:hidden}
+.guide-header{display:flex;align-items:center;gap:9px;padding:16px 20px;border-bottom:1px solid var(–pb);background:var(–pl);cursor:pointer}
+.guide-icon{font-size:1.1rem}
+.guide-title{font-size:.9rem;font-weight:800;color:var(–text);flex:1;letter-spacing:.3px}
+.guide-toggle{background:var(–card);border:1.5px solid var(–pb);border-radius:50px;padding:6px 14px;font-family:‘Nunito’,sans-serif;font-size:.72rem;font-weight:800;color:var(–dp);cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+
+.guide-body{padding:18px 20px;display:none;flex-direction:column;gap:18px}
+.guide-body.open{display:flex}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:13px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(–dp),var(–pink));color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;box-shadow:0 2px 8px #e8799f33}
+.step-content{}
+.step-title{font-size:.88rem;font-weight:800;color:var(–text);margin-bottom:2px}
+.step-desc{font-size:.78rem;color:var(–soft);line-height:1.55}
+.step-desc strong{color:var(–dp)}
+
+/* RULES */
+.rules-section{background:var(–pl);border:1px solid var(–pb);border-radius:13px;padding:14px}
+.rules-title{font-size:.8rem;font-weight:800;color:var(–dp);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase}
+.rule-item{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px;font-size:.78rem;color:var(–soft);line-height:1.5}
+.rule-item:last-child{margin-bottom:0}
+.rule-item strong{color:var(–text)}
+.rule-dot{font-size:.9rem;flex-shrink:0;margin-top:1px}
+
+/* TIPS */
+.tips-section{border-top:1px solid var(–pb);padding-top:14px}
+.tips-title{font-size:.8rem;font-weight:800;color:var(–dp);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase}
+.tip-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:.77rem;color:var(–soft);line-height:1.5}
+.tip-item:last-child{margin-bottom:0}
+.tip-item::before{content:‘✦’;color:var(–pink);font-size:.7rem;flex-shrink:0;margin-top:2px}
+
+/* START BUTTON */
+.start-btn{padding:18px 24px !important;font-size:1.05rem !important;display:flex !important;align-items:center;justify-content:center;gap:10px;border-radius:16px !important;background:linear-gradient(135deg,var(–dp),var(–pink)) !important;color:#fff !important;box-shadow:0 4px 20px #e8799f55 !important}
+.start-btn:active{transform:scale(.97) !important}
+.start-icon{font-size:1.3rem}
+
+/* GAME */
+#game{padding-top:14px}
+
+/* TOP BAR */
+.top-bar{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ptag{background:var(–card);border:1.5px solid var(–pb);border-radius:50px;padding:7px 14px;font-size:.78rem;font-weight:800;box-shadow:0 2px 8px #f4a7c015}
+.p1t{border-color:var(–dp);color:var(–dp)}
+.p2t{border-color:#d4a0b0;color:#c0607a}
+.rbadge{background:var(–pl);border:1px solid var(–pb);border-radius:50px;padding:7px 13px;font-size:.74rem;color:var(–soft);font-weight:700;text-align:center}
+
+/* WHEEL */
+.wheel-wrap{position:relative;width:min(84vw,310px);height:min(84vw,310px);flex-shrink:0}
+#wc{width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 4px 20px #f4a7c077)}
+.wptr{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid var(–dp);z-index:10;filter:drop-shadow(0 0 5px #e8799f88)}
+.wctr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#fff,#fce4ee 60%,#f4a7c0);box-shadow:0 0 14px #f4a7c066;z-index:10;display:flex;align-items:center;justify-content:center;font-size:1.25rem;border:2px solid #fff}
+@keyframes wP{0%,100%{filter:drop-shadow(0 4px 18px #f4a7c066)}50%{filter:drop-shadow(0 4px 30px #f4a7c099)}}
+#wc.idle{animation:wP 2.5s ease-in-out infinite}
+.smsg{font-size:.85rem;color:var(–dp);font-weight:700;text-align:center;letter-spacing:2px;display:none;animation:pu 1s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* SPIN COUNTER BADGE */
+.spin-counter-wrap{display:none;align-items:center;gap:8px;justify-content:center}
+.spin-counter-wrap.show{display:flex}
+.sc-label{font-size:.72rem;color:var(–soft);font-weight:700}
+.sc-badge{background:var(–dp);color:#fff;border-radius:50px;padding:4px 12px;font-size:.78rem;font-weight:800}
+.sc-warn{font-size:.7rem;color:#c0392b;font-weight:700}
+
+.btn-spin{width:min(84vw,310px);padding:16px;border-radius:16px;border:none;background:linear-gradient(135deg,var(–dp),var(–pink));color:#fff;font-family:‘Playfair Display’,serif;font-size:1.15rem;font-weight:700;cursor:pointer;box-shadow:0 4px 22px #e8799f55,inset 0 1px 0 #ffffff40;transition:all .18s;letter-spacing:2px;position:relative;overflow:hidden}
+.btn-spin::before{content:’’;position:absolute;inset:0;background:linear-gradient(135deg,#ffffff20,transparent);pointer-events:none}
+.btn-spin:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-spin.respin{background:linear-gradient(135deg,#c0392b,#e74c3c)}
+
+/* WHOSE TURN BANNER */
+.turn-banner{width:100%;max-width:480px;background:var(–pl);border:1.5px solid var(–pb);border-radius:14px;padding:12px 16px;text-align:center;font-size:.85rem;font-weight:700;color:var(–text)}
+.turn-banner span{color:var(–dp);font-weight:800}
+
+/* QUESTION CARD */
+.qcard{width:100%;max-width:480px;background:var(–card);border:1.5px solid var(–pb);border-radius:var(–r);padding:22px;box-shadow:var(–shadow);display:none}
+.qcard.show{display:block;animation:up .4s cubic-bezier(.16,1,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.qlbl{font-size:.68rem;color:var(–dp);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;font-weight:800;display:flex;align-items:center;gap:5px}
+.qlbl::before{content:’’;display:inline-block;width:14px;height:2px;background:var(–pink);border-radius:2px}
+.qtxt{font-family:‘Playfair Display’,serif;font-size:clamp(.97rem,3.8vw,1.18rem);font-weight:700;line-height:1.45;color:var(–text);margin-bottom:4px}
+.qmeta{font-size:.72rem;color:var(–soft);margin-bottom:16px;font-weight:700}
+
+/* ANSWERS */
+.ans-section{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.ans-box{}
+.ans-box .albl{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px}
+
+/* DONE buttons — each player has their own */
+.done-row{display:flex;gap:8px;margin-bottom:12px}
+.done-player-btn{flex:1;padding:12px 8px;border-radius:11px;border:none;font-family:‘Nunito’,sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;transition:all .2s;line-height:1.3}
+.dpb1{background:linear-gradient(135deg,var(–dp),var(–pink));color:#fff;box-shadow:0 3px 12px #e8799f33}
+.dpb2{background:linear-gradient(135deg,#c0607a,#e8799f);color:#fff;box-shadow:0 3px 12px #c0607a33}
+.done-player-btn:disabled{opacity:.4;cursor:not-allowed}
+.done-player-btn.ok{background:linear-gradient(135deg,#4caf50,#81c784);box-shadow:0 3px 12px #4caf5033;pointer-events:none}
+
+/* Status pills */
+.status-row{display:flex;gap:8px;margin-bottom:12px}
+.spill{flex:1;background:var(–pl);border:1.5px solid var(–pb);border-radius:11px;padding:9px 7px;text-align:center;transition:all .3s}
+.spill.done{border-color:#81c784;background:#f0faf0}
+.spill .sn{font-size:.74rem;font-weight:800;color:var(–text);margin-bottom:3px}
+.spill .si{font-size:1.1rem}
+
+/* Reveal section */
+.reveal-sec{display:none}
+.rdiv{display:flex;align-items:center;gap:9px;margin:4px 0 13px}
+.rdiv::before,.rdiv::after{content:’’;flex:1;height:1px;background:var(–pb)}
+.rdiv span{font-size:.71rem;font-weight:700;color:var(–soft);white-space:nowrap}
+
+/* RESULT CARD */
+.rcard{width:100%;max-width:480px;background:linear-gradient(135deg,#fff0f5,#fff8fb);border:1.5px solid var(–pb);border-radius:var(–r);padding:22px;display:none;box-shadow:var(–shadow)}
+.rcard.show{display:block;animation:up .4s cubic-bezier(.16,1,.3,1)}
+.rq{font-family:‘Playfair Display’,serif;font-size:.9rem;color:var(–soft);margin-bottom:13px;font-style:italic}
+.rrow{display:flex;gap:9px;margin-bottom:9px;align-items:flex-start}
+.rname{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;min-width:78px;padding-top:3px}
+.rans{flex:1;background:var(–pl);border:1px solid var(–pb);border-radius:9px;padding:9px 11px;font-size:.86rem;line-height:1.4;color:var(–text)}
+
+/* HISTORY */
+.hsec{width:100%;max-width:480px}
+.htog{display:flex;align-items:center;justify-content:space-between;background:var(–card);border:1.5px solid var(–pb);border-radius:11px;padding:11px 14px;width:100%;color:var(–soft);font-family:‘Nunito’,sans-serif;font-size:.79rem;font-weight:700;cursor:pointer;transition:all .2s}
+.htog:hover{border-color:var(–dp);color:var(–dp)}
+.hlist{display:none;flex-direction:column;gap:8px;margin-top:8px;max-height:38vh;overflow-y:auto;padding-right:2px}
+.hlist::-webkit-scrollbar{width:3px}
+.hlist::-webkit-scrollbar-thumb{background:#f4a7c055;border-radius:3px}
+.hitem{background:var(–card);border:1.5px solid var(–pb);border-radius:11px;padding:12px;font-size:.78rem}
+.hitem .hq{color:var(–dp);margin-bottom:5px;font-weight:700;font-style:italic}
+.hitem .hm{font-size:.7rem;color:var(–soft);margin-bottom:6px;font-weight:700}
+.hitem .hr{color:var(–soft);line-height:1.5;margin-bottom:2px}
+.hitem .hr b{color:var(–text)}
+
+.dlbtn{width:100%;max-width:480px;padding:11px;border-radius:11px;border:1.5px solid var(–pink);background:transparent;color:var(–dp);font-family:‘Nunito’,sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;display:none}
+.dlbtn:hover{background:var(–pl)}
+.divhr{width:100%;max-width:480px;height:1px;background:var(–pb)}
+
+/* PROGRESS */
+.prog-bar-wrap{width:100%;max-width:480px}
+.prog-label{font-size:.7rem;color:var(–soft);font-weight:700;margin-bottom:5px;text-align:center}
+.prog-bar{height:6px;background:var(–pl);border-radius:50px;overflow:hidden;border:1px solid var(–pb)}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(–dp),var(–pink));border-radius:50px;transition:width .5s ease}
+
+/* CONFETTI */
+.cc{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+.cp{position:absolute;width:9px;height:9px;border-radius:2px;animation:cf linear forwards}
+@keyframes cf{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* TOAST */
+#_t{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(–dp);color:#fff;padding:11px 20px;border-radius:50px;font-family:‘Nunito’,sans-serif;font-size:.84rem;font-weight:800;z-index:9999;box-shadow:0 4px 20px #e8799f55;opacity:0;transition:opacity .25s;white-space:nowrap;pointer-events:none;max-width:90vw;text-align:center;display:block}
+</style>
+
+</head>
+<body>
+<div class="cc" id="cc"></div>
+<div id="_t"></div>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+
+<div class="screen active" id="home">
+
+  <!-- Header -->
+
+  <div class="home-header">
+    <div class="logo">Napolee<br>& Fareedah</div>
+    <div class="logo-hearts">💖</div>
+    <div class="sub">Your personal couple spin game</div>
+  </div>
+
+  <!-- Resume Banner -->
+
+  <div class="rbanner" id="rbanner" style="display:none">
+    <div class="rb-icon">💾</div>
+    <div class="rt">Saved Game Found!</div>
+    <div class="rs" id="rinfo">Loading…</div>
+    <div class="rbtns">
+      <button class="rb-y" onclick="doResume()">▶ Continue</button>
+      <button class="rb-n" onclick="doNew()">✦ New Game</button>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+
+  <div class="guide-card" id="guideCard">
+    <div class="guide-header">
+      <span class="guide-icon">📖</span>
+      <span class="guide-title">How To Play</span>
+      <button class="guide-toggle" id="guideToggle" onclick="toggleGuide()">Show ▼</button>
+    </div>
+
+```
+<div class="guide-body" id="guideBody">
+
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Open the game together</div>
+        <div class="step-desc">Both Napolee and Fareedah open this same link on their own phones at the same time.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Take turns spinning</div>
+        <div class="step-desc">The game tells you whose turn it is. That person taps the Spin button and the wheel picks a question randomly.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Answer privately</div>
+        <div class="step-desc">Both of you answer the question on your own. Type it on WhatsApp, say it out loud, or keep it in your head. Do not show each other yet.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Tap your Done button</div>
+        <div class="step-desc">When you are ready, tap only your own Done button. Napolee taps the blue button, Fareedah taps the pink one. Once both tap Done, the answer boxes appear.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Type and Reveal</div>
+        <div class="step-desc">Both type your answers into the game, then tap Reveal. Both answers appear at the same time so you can read each other.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Next Round</div>
+        <div class="step-desc">Tap Next Round. The turn switches to the other person and they spin next. Keep going as long as you want.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rules-section">
+    <div class="rules-title">Rules</div>
+    <div class="rule-item"><span class="rule-dot">1.</span><span>Questions do not repeat until all 100 have been used</span></div>
+    <div class="rule-item"><span class="rule-dot">2.</span><span>You can re-spin if you want a different question but it will be recorded as Spin 2, Spin 3, and so on so your partner knows</span></div>
+    <div class="rule-item"><span class="rule-dot">3.</span><span>You cannot see your partner's answer before the reveal</span></div>
+    <div class="rule-item"><span class="rule-dot">4.</span><span>The game auto-saves after every round. Come back anytime and continue where you stopped</span></div>
+    <div class="rule-item"><span class="rule-dot">5.</span><span>Turns alternate. Napolee spins first, then Fareedah, back and forth</span></div>
+    <div class="rule-item"><span class="rule-dot">6.</span><span>Both players must have the game link open on their phone at the same time</span></div>
+  </div>
+
+  <div class="tips-section">
+    <div class="tips-title">Tips</div>
+    <div class="tip-item">Be honest. The questions are designed to help you understand each other better.</div>
+    <div class="tip-item">Do not overthink. Your first answer is usually the truest one.</div>
+    <div class="tip-item">After revealing, talk about your answers. The conversation is the point.</div>
+    <div class="tip-item">Download the Memory Log at the end to keep all your answers forever.</div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- START BUTTON -->
+
+  <div class="home-inner" id="homeInner">
+    <button class="btn bp start-btn" onclick="startFresh()">
+      <span class="start-icon">🎰</span>
+      <span>Start New Game</span>
+    </button>
+  </div>
+
+</div>
+
+<!-- ══════════════════ GAME ══════════════════ -->
+
+<div class="screen" id="game">
+
+  <!-- Top bar -->
+
+  <div class="top-bar">
+    <div class="ptag p1t">🩵 Napolee</div>
+    <div class="rbadge" id="roundBadge">Round 1</div>
+    <div class="ptag p2t">💗 Fareedah</div>
+  </div>
+
+  <!-- Progress bar -->
+
+  <div class="prog-bar-wrap">
+    <div class="prog-label" id="progLabel">0 of 100 questions answered</div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Whose turn -->
+
+  <div class="turn-banner" id="turnBanner">
+    🎯 <span id="turnName">Napolee</span>'s turn to spin
+  </div>
+
+  <!-- Wheel -->
+
+  <div class="wheel-wrap">
+    <div class="wptr"></div>
+    <canvas id="wc" width="480" height="480" class="idle"></canvas>
+    <div class="wctr">💖</div>
+  </div>
+
+  <!-- Spin counter -->
+
+  <div class="spin-counter-wrap" id="spinCounterWrap">
+    <div class="sc-label">Spins this question:</div>
+    <div class="sc-badge" id="spinCountBadge">1</div>
+    <div class="sc-warn" id="spinWarn"></div>
+  </div>
+
+  <p class="smsg" id="smsg">✨ Spinning… ✨</p>
+
+<button class="btn-spin" id="spinBtn" onclick="doSpin()">🎰 SPIN THE WHEEL</button>
+
+  <!-- Question Card -->
+
+  <div class="qcard" id="qcard">
+    <div class="qlbl">💬 Question</div>
+    <p class="qtxt" id="qtxt"></p>
+    <div class="qmeta" id="qmeta"></div>
+
+```
+<div class="done-row">
+  <button class="done-player-btn dpb1" id="doneBtn1" onclick="markDone(1)">
+    🩵 Napolee<br><span style="font-size:.75rem;opacity:.85">I am Ready</span>
+  </button>
+  <button class="done-player-btn dpb2" id="doneBtn2" onclick="markDone(2)">
+    💗 Fareedah<br><span style="font-size:.75rem;opacity:.85">I am Ready</span>
+  </button>
+</div>
+
+<div class="status-row">
+  <div class="spill" id="sp1">
+    <div class="sn">🩵 Napolee</div>
+    <div class="si" id="si1">⏳</div>
+  </div>
+  <div class="spill" id="sp2">
+    <div class="sn">💗 Fareedah</div>
+    <div class="si" id="si2">⏳</div>
+  </div>
+</div>
+
+<!-- Reveal answers — only after both tap done -->
+<div class="reveal-sec" id="revealSec">
+  <div class="rdiv"><span>Both ready! Type your answers 👇</span></div>
+  <div class="ans-section">
+    <div class="ans-box">
+      <label class="albl" style="color:var(--dp)">🩵 Napolee's answer</label>
+      <textarea class="ta" id="a1" placeholder="Type your answer here…"></textarea>
+    </div>
+    <div class="ans-box">
+      <label class="albl" style="color:#c0607a">💗 Fareedah's answer</label>
+      <textarea class="ta" id="a2" placeholder="Type your answer here…"></textarea>
+    </div>
+  </div>
+  <button class="btn bp" onclick="submitAnswers()">Reveal Both Answers 👀</button>
+</div>
+```
+
+  </div>
+
+  <!-- Result Card -->
+
+  <div class="rcard" id="rcard">
+    <p class="rq" id="rq"></p>
+    <div class="rrow">
+      <div class="rname" style="color:var(--dp)">🩵 Napolee</div>
+      <div class="rans" id="ra1"></div>
+    </div>
+    <div class="rrow">
+      <div class="rname" style="color:#c0607a">💗 Fareedah</div>
+      <div class="rans" id="ra2"></div>
+    </div>
+    <button class="btn bp" onclick="nextRound()" style="margin-top:10px" id="nextBtn">Next Round 🎲</button>
+  </div>
+
+  <div class="divhr"></div>
+
+  <!-- History -->
+
+  <div class="hsec">
+    <button class="htog" onclick="toggleH()">
+      📜 Round History (<span id="hcnt">0</span>) <span id="harr">▼</span>
+    </button>
+    <div class="hlist" id="hlist"></div>
+  </div>
+
+<button class="dlbtn" id="dlbtn" onclick="dlLog()">💾 Download Memory Log</button>
+
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════
+const SAVE_KEY = 'nf_game_v4';
+
+let state = {
+  round: 1,
+  turn: 'napolee',        // whose turn to spin
+  pool: [],               // remaining questions
+  usedQs: [],             // questions already used
+  history: [],            // completed rounds
+  spinCount: 0,           // how many times spun this question
+  currentQ: '',
+  phase: 'spin',          // spin | question | results
+  done1: false,
+  done2: false,
+  a1: '', a2: '',
+};
+
+let spinning = false;
+let angle = 0;
+
+// ════════════════════════════════════════════════
+//  QUESTIONS (100)
+// ════════════════════════════════════════════════
+const ALL_Q = [
+  // ATTRACTION & PHYSICAL PREFERENCES
+  "What physical feature do you usually notice first in someone?",
+  "What body part do you personally find most attractive in someone?",
+  "What physical feature do you find least attractive in someone?",
+  "What hairstyle do you find most attractive on someone?",
+  "What hairstyle do you usually dislike on someone?",
+  "What outfit style makes someone look very attractive to you?",
+  "What type of dressing do you personally dislike on someone?",
+  "Do you prefer someone who dresses simple or very stylish?",
+  "What clothing color do you find very attractive on someone?",
+  "What clothing style immediately makes someone look less attractive?",
+  // GROOMING & APPEARANCE
+  "How important is good hygiene to you in someone you are attracted to?",
+  "What grooming habits make someone look very attractive to you?",
+  "What grooming habit can make someone less attractive to you?",
+  "How important is smell or perfume when you are close to someone?",
+  "What kind of body language makes someone look confident?",
+  "What body language makes someone look uninterested or unattractive?",
+  "What type of smile do you personally find most attractive?",
+  "What type of voice do you personally find attractive?",
+  // PERSONALITY ATTRACTION
+  "What personality trait instantly attracts you to someone?",
+  "What personality trait instantly turns you off?",
+  "What type of confidence do you find attractive in someone?",
+  "What attitude toward life attracts you to someone?",
+  "What personality habit annoys you the most in people?",
+  "What type of humor do you enjoy the most?",
+  "What personality type drains your energy?",
+  "What kind of mindset inspires you in people?",
+  // HIDDEN EXPECTATIONS
+  "What behavior makes you respect someone immediately?",
+  "What behavior slowly makes you lose respect for someone?",
+  "What habit makes someone more attractive over time?",
+  "What habit slowly kills attraction?",
+  "What communication style do you enjoy from someone you like?",
+  "What communication habit annoys you?",
+  "What effort makes you feel appreciated in a relationship?",
+  "What effort do people sometimes forget to show in relationships?",
+  // EMOTIONAL CONNECTION
+  "What makes you feel loved by someone?",
+  "What makes you feel emotionally close to someone?",
+  "What type of affection do you enjoy the most?",
+  "What type of affection do you dislike?",
+  "What kind of behavior makes you feel safe with someone?",
+  "What behavior makes you slowly distance yourself from someone?",
+  "What type of support do you appreciate most from someone close?",
+  "What kind of reaction makes you feel ignored?",
+  // INTIMACY & SEXUAL PREFERENCES
+  "What usually turns you on the most about someone?",
+  "What physical touch do you enjoy the most during intimacy?",
+  "Do you prefer slow romantic intimacy or intense passion?",
+  "What type of kissing do you enjoy most?",
+  "What makes someone good in bed in your opinion?",
+  "Do you prefer taking control during intimacy or letting your partner lead?",
+  "Do you prefer long foreplay or getting straight into it?",
+  "What body part do you like being touched the most?",
+  "What body part do you enjoy touching the most during intimacy?",
+  // HYGIENE & INTIMATE GROOMING
+  "Do you prefer someone to keep their private area shaved, trimmed, or natural during intimacy?",
+  "How important is cleanliness before intimate moments?",
+  "What hygiene habits make intimacy more enjoyable for you?",
+  "Can body odour affect attraction or intimacy for you?",
+  "What grooming habits do you appreciate in a partner during intimacy?",
+  "What hygiene habits do you think people should pay more attention to during intimacy?",
+  // HONEST & PERSONAL
+  "What lesson did you learn from a past relationship?",
+  "What kind of partner suits your personality best?",
+  "What is something people usually misunderstand about you?",
+  "What type of affection makes you happiest?",
+  "What behavior makes someone emotionally strong?",
+  "What behavior makes someone emotionally difficult?",
+  // FUN BUT REVEALING
+  "What type of dates do you enjoy most?",
+  "What type of conversations make you feel closest to someone?",
+  "What makes spending time with someone exciting?",
+  "What makes spending time with someone boring?",
+  "What type of adventure would you enjoy with someone?",
+  "What type of environment makes you comfortable with someone?",
+  // LONG-TERM THINKING
+  "What qualities make someone a great long-term partner?",
+  "What effort helps relationships last?",
+  "What behavior slowly destroys relationships?",
+  "What respect matters most in relationships?",
+  "What makes someone irreplaceable in your life?",
+  "What makes a relationship truly worth keeping?",
+  // US
+  "What was your honest first opinion of me when we met?",
+  "How often do you think about me when we are not together?",
+  "What do you remember most about our first time together?",
+  "What is your favorite thing about being with me?",
+  "Do you think our relationship is how you imagined it when we first met?",
+  "In what ways do you think we could have more fun as a couple?",
+  "What do you love most about what I do during intimate moments?",
+  "What is the number one place you would love for us to visit together?",
+  "If we could do any adventurous activity together what would you choose?",
+  "Would you rather we were caught being intimate or caught having a serious argument?",
+  // DEEP & PERSONAL
+  "What is the biggest lesson you learned from a past relationship?",
+  "What is one thing you would change about your past if you could?",
+  "What is your biggest regret in life?",
+  "What is something you have always wanted to say to someone but never have?",
+  "What is the one question you hate or fear being asked the most?",
+  // DEEP & REFLECTIVE
+  "If you could relive one day of your life which day would it be and why?",
+  "What is one thing you really want to accomplish in your life before you die?",
+  "What is the most daring or adventurous thing you have ever done?",
+  "What is the most important quality you look for in a partner?",
+  "What is one thing you wish people truly understood about you?",
+  // HOME & LIVING TOGETHER
+  "If we lived together what is one habit you would want us both to keep in the house?",
+  "What kind of living space makes you feel most comfortable, quiet and organized or lively and spontaneous?",
+  "What is one household habit you cannot tolerate from someone you live with?",
+  "If we had a free weekend at home with nothing planned how would you want us to spend it together?",
+  "What is one thing you would always want our home to feel like, peaceful, fun, romantic, or something else?",
+];
+
+// ════════════════════════════════════════════════
+//  SAVE / LOAD
+// ════════════════════════════════════════════════
+function saveGame() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({...state, angle})); } catch(e){}
+}
+
+function loadGame() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (s && s.history !== undefined) return s;
+  } catch(e){}
+  return null;
+}
+
+function checkResume() {
+  const s = loadGame();
+  if (s && (s.history.length > 0 || s.phase !== 'spin' || s.round > 1)) {
+    const answered = s.history.length;
+    const turnName = s.turn === 'napolee' ? 'Napolee' : 'Fareedah';
+    document.getElementById('rinfo').textContent =
+      `Round ${s.round} • ${answered} question${answered!==1?'s':''} answered\nNext spin: ${turnName}`;
+    document.getElementById('rbanner').style.display = 'block';
+    document.getElementById('homeInner').style.display = 'none';
+  }
+}
+
+function doResume() {
+  const s = loadGame();
+  Object.assign(state, s);
+  angle = s.angle || 0;
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('game').classList.add('active');
+  restorePhase();
+}
+
+function doNew() {
+  localStorage.removeItem(SAVE_KEY);
+  document.getElementById('rbanner').style.display = 'none';
+  document.getElementById('homeInner').style.display = 'flex';
+}
+
+function startFresh() {
+  state = {
+    round: 1, turn: 'napolee',
+    pool: shuffle([...ALL_Q]), usedQs: [],
+    history: [], spinCount: 0,
+    currentQ: '', phase: 'spin',
+    done1: false, done2: false, a1: '', a2: '',
+  };
+  angle = 0;
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('game').classList.add('active');
+  initGameUI();
+  saveGame();
+}
+
+// ════════════════════════════════════════════════
+//  RESTORE PHASE ON RESUME
+// ════════════════════════════════════════════════
+function restorePhase() {
+  initGameUI();
+  drawWheel(angle);
+
+  if (state.phase === 'question' && state.currentQ) {
+    showQuestion(state.currentQ, false);
+    // Restore done states
+    if (state.done1) { markDoneUI(1); }
+    if (state.done2) { markDoneUI(2); }
+    if (state.done1 && state.done2) {
+      document.getElementById('revealSec').style.display = 'block';
+      if (state.a1) document.getElementById('a1').value = state.a1;
+      if (state.a2) document.getElementById('a2').value = state.a2;
+    }
+  } else if (state.phase === 'results' && state.currentQ) {
+    showResults(state.currentQ, state.a1, state.a2, false);
+  } else {
+    // spin phase
+    document.getElementById('spinBtn').disabled = false;
+  }
+}
+
+// ════════════════════════════════════════════════
+//  INIT GAME UI
+// ════════════════════════════════════════════════
+function initGameUI() {
+  updateTopBar();
+  updateProgress();
+  drawWheel(angle);
+  updateHCount();
+  if (state.history.length > 0) {
+    renderHistory();
+    document.getElementById('dlbtn').style.display = 'block';
+  }
+}
+
+function updateTopBar() {
+  document.getElementById('roundBadge').textContent = `Round ${state.round}`;
+  const name = state.turn === 'napolee' ? 'Napolee' : 'Fareedah';
+  document.getElementById('turnName').textContent = name;
+  document.getElementById('turnBanner').style.display = state.phase === 'spin' ? 'block' : 'none';
+}
+
+function updateProgress() {
+  const done = state.history.length;
+  const total = 100;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progLabel').textContent = `${done} of ${total} questions answered`;
+  document.getElementById('progFill').style.width = pct + '%';
+}
+
+// ════════════════════════════════════════════════
+//  WHEEL
+// ════════════════════════════════════════════════
+const SEG = 12;
+const COLS = ['#f4a7c0','#f9c6d4','#e8799f','#fbe8f0','#f2b8cc','#e896b0','#fdd5e4','#f0a0be','#fac0d2','#ec8aaa','#f7d0e0','#e07898'];
+const LBLS = ['💋','💖','🌹','✨','💫','🎯','🔥','💕','🌟','💎','🎲','💞'];
+
+function drawWheel(rot) {
+  const cv = document.getElementById('wc'), ctx = cv.getContext('2d');
+  const cx = cv.width/2, cy = cv.height/2, r = cx-10, sl = (2*Math.PI)/SEG;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for (let i=0; i<SEG; i++) {
+    const s=rot+i*sl, e=s+sl, m=s+sl/2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,s,e); ctx.closePath();
+    ctx.fillStyle = COLS[i%COLS.length]; ctx.fill();
+    const g = ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+    g.addColorStop(0,'rgba(255,255,255,0.18)'); g.addColorStop(1,'rgba(0,0,0,0.1)');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    const lr=r*0.67, lx=cx+lr*Math.cos(m), ly=cy+lr*Math.sin(m);
+    ctx.save(); ctx.translate(lx,ly); ctx.rotate(m+Math.PI/2);
+    ctx.font = '20px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(LBLS[i%LBLS.length],0,0); ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,25,0,2*Math.PI);
+  ctx.fillStyle = '#fff5f8'; ctx.fill();
+}
+
+function doSpin() {
+  if (spinning) return;
+
+  // Increment spin count for this question
+  state.spinCount++;
+  spinning = true;
+
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('qcard').classList.remove('show');
+  document.getElementById('rcard').classList.remove('show');
+  document.getElementById('smsg').style.display = 'block';
+  document.getElementById('wc').classList.remove('idle');
+  document.getElementById('turnBanner').style.display = 'none';
+
+  const target = angle + (4 + Math.random()*4)*2*Math.PI + Math.random()*2*Math.PI;
+  const dur = 3000 + Math.random()*1000;
+  const st = performance.now(), sa = angle;
+
+  function ease(t) { return 1-Math.pow(1-t,4); }
+  function frame(now) {
+    const p = Math.min((now-st)/dur, 1);
+    angle = sa + (target-sa)*ease(p);
+    drawWheel(angle);
+    if (p < 1) { requestAnimationFrame(frame); }
+    else {
+      angle = target % (2*Math.PI);
+      spinning = false;
+      document.getElementById('smsg').style.display = 'none';
+      document.getElementById('wc').classList.add('idle');
+      onSpinEnd();
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function onSpinEnd() {
+  // Refill pool if empty
+  if (state.pool.length === 0) {
+    state.pool = shuffle([...ALL_Q].filter(q => !state.usedQs.includes(q)));
+    if (state.pool.length === 0) {
+      state.pool = shuffle([...ALL_Q]);
+      state.usedQs = [];
+    }
+  }
+
+  const q = state.pool.pop();
+  state.usedQs.push(q);
+  state.currentQ = q;
+  state.phase = 'question';
+  state.done1 = false;
+  state.done2 = false;
+  state.a1 = '';
+  state.a2 = '';
+
+  saveGame();
+  showQuestion(q, true);
+  confetti();
+}
+
+// ════════════════════════════════════════════════
+//  QUESTION
+// ════════════════════════════════════════════════
+function showQuestion(q, fresh) {
+  document.getElementById('qtxt').textContent = q;
+
+  // Spin count indicator
+  const count = state.spinCount;
+  const scWrap = document.getElementById('spinCounterWrap');
+  const scBadge = document.getElementById('spinCountBadge');
+  const scWarn = document.getElementById('spinWarn');
+
+  if (count > 0) {
+    scWrap.classList.add('show');
+    scBadge.textContent = count === 1 ? '1st spin ✓' : `${count} spins ⚠️`;
+    scBadge.style.background = count === 1 ? 'var(--dp)' : '#c0392b';
+    scWarn.textContent = count > 1 ? `Spun ${count} times on this question` : '';
+    document.getElementById('qmeta').textContent = count === 1
+      ? `🎯 ${state.turn === 'napolee' ? 'Napolee' : 'Fareedah'} spun once — first try!`
+      : `⚠️ ${state.turn === 'napolee' ? 'Napolee' : 'Fareedah'} spun ${count} times on this question`;
+  }
+
+  if (fresh) {
+    // Reset done buttons
+    const b1 = document.getElementById('doneBtn1');
+    const b2 = document.getElementById('doneBtn2');
+    b1.disabled = false; b1.classList.remove('ok');
+    b1.innerHTML = '🩵 Napolee<br><span style="font-size:.75rem;opacity:.85">I am Ready</span>';
+    b2.disabled = false; b2.classList.remove('ok');
+    b2.innerHTML = '💗 Fareedah<br><span style="font-size:.75rem;opacity:.85">I am Ready</span>';
+    document.getElementById('sp1').classList.remove('done');
+    document.getElementById('sp2').classList.remove('done');
+    document.getElementById('si1').textContent = '⏳';
+    document.getElementById('si2').textContent = '⏳';
+    document.getElementById('revealSec').style.display = 'none';
+    document.getElementById('a1').value = '';
+    document.getElementById('a2').value = '';
+  }
+
+  document.getElementById('qcard').classList.add('show');
+  document.getElementById('rcard').classList.remove('show');
+
+  // Spin button: allow respin but label changes
+  document.getElementById('spinBtn').disabled = false;
+  document.getElementById('spinBtn').textContent = '🔄 Re-Spin';
+  document.getElementById('spinBtn').classList.add('respin');
+}
+
+// ════════════════════════════════════════════════
+//  DONE BUTTONS
+// ════════════════════════════════════════════════
+function markDone(player) {
+  if (player === 1) {
+    state.done1 = true;
+    markDoneUI(1);
+  } else {
+    state.done2 = true;
+    markDoneUI(2);
+  }
+  saveGame();
+  if (state.done1 && state.done2) {
+    // Disable respin once both are done
+    document.getElementById('spinBtn').disabled = true;
+    showReveal();
+  }
+}
+
+function markDoneUI(player) {
+  if (player === 1) {
+    const b = document.getElementById('doneBtn1');
+    b.disabled = true; b.classList.add('ok');
+    b.innerHTML = '🩵 Napolee<br><span style="font-size:.75rem">Done!</span>';
+    document.getElementById('sp1').classList.add('done');
+    document.getElementById('si1').textContent = '✅';
+  } else {
+    const b = document.getElementById('doneBtn2');
+    b.disabled = true; b.classList.add('ok');
+    b.innerHTML = '💗 Fareedah<br><span style="font-size:.75rem">Done!</span>';
+    document.getElementById('sp2').classList.add('done');
+    document.getElementById('si2').textContent = '✅';
+  }
+}
+
+function showReveal() {
+  const rs = document.getElementById('revealSec');
+  rs.style.display = 'block';
+  setTimeout(() => rs.scrollIntoView({behavior:'smooth', block:'nearest'}), 150);
+}
+
+// ════════════════════════════════════════════════
+//  SUBMIT ANSWERS
+// ════════════════════════════════════════════════
+function submitAnswers() {
+  const a1 = document.getElementById('a1').value.trim();
+  const a2 = document.getElementById('a2').value.trim();
+  if (!a1) { toast('🩵 Napolee needs to type an answer first!'); return; }
+  if (!a2) { toast('💗 Fareedah needs to type an answer first!'); return; }
+
+  state.a1 = a1;
+  state.a2 = a2;
+  state.phase = 'results';
+
+  const entry = {
+    round: state.round,
+    q: state.currentQ,
+    napolee: a1,
+    fareedah: a2,
+    spins: state.spinCount,
+    spinner: state.turn
+  };
+  state.history.push(entry);
+  saveGame();
+
+  showResults(state.currentQ, a1, a2, true);
+  renderHistory();
+  updateHCount();
+  updateProgress();
+  document.getElementById('dlbtn').style.display = 'block';
+}
+
+function showResults(q, a1, a2, fresh) {
+  document.getElementById('rq').textContent = `"${q}"`;
+  document.getElementById('ra1').textContent = a1;
+  document.getElementById('ra2').textContent = a2;
+  document.getElementById('qcard').classList.remove('show');
+  document.getElementById('rcard').classList.add('show');
+
+  if (fresh) {
+    // Alternate whose turn it is next round
+    state.turn = state.turn === 'napolee' ? 'fareedah' : 'napolee';
+  }
+}
+
+// ════════════════════════════════════════════════
+//  NEXT ROUND
+// ════════════════════════════════════════════════
+function nextRound() {
+  state.round++;
+  state.spinCount = 0;
+  state.phase = 'spin';
+  state.done1 = false;
+  state.done2 = false;
+  state.a1 = '';
+  state.a2 = '';
+  state.currentQ = '';
+  saveGame();
+
+  document.getElementById('rcard').classList.remove('show');
+  document.getElementById('qcard').classList.remove('show');
+  document.getElementById('spinCounterWrap').classList.remove('show');
+
+  // Reset spin button
+  document.getElementById('spinBtn').disabled = false;
+  document.getElementById('spinBtn').textContent = '🎰 SPIN THE WHEEL';
+  document.getElementById('spinBtn').classList.remove('respin');
+
+  updateTopBar();
+}
+
+// ════════════════════════════════════════════════
+//  HISTORY
+// ════════════════════════════════════════════════
+function updateHCount() {
+  document.getElementById('hcnt').textContent = state.history.length;
+}
+
+function toggleH() {
+  const l = document.getElementById('hlist'), a = document.getElementById('harr');
+  const open = l.style.display === 'flex';
+  l.style.display = open ? 'none' : 'flex';
+  a.textContent = open ? '▼' : '▲';
+}
+
+function renderHistory() {
+  const l = document.getElementById('hlist');
+  l.innerHTML = '';
+  [...state.history].reverse().forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'hitem';
+    const spinNote = item.spins > 1 ? ` • ⚠️ ${item.spins} spins` : ' • 1st spin ✓';
+    const spinner = item.spinner === 'napolee' ? '🩵 Napolee' : '💗 Fareedah';
+    d.innerHTML = `
+      <div class="hq">Round ${item.round} — "${item.q}"</div>
+      <div class="hm">${spinner} spun${spinNote}</div>
+      <div class="hr"><b>🩵 Napolee:</b> ${item.napolee}</div>
+      <div class="hr"><b>💗 Fareedah:</b> ${item.fareedah}</div>`;
+    l.appendChild(d);
+  });
+}
+
+// ════════════════════════════════════════════════
+//  DOWNLOAD
+// ════════════════════════════════════════════════
+function dlLog() {
+  let t = `💖 Napolee & Fareedah — Game Log\nDate: ${new Date().toLocaleDateString()}\n\n${'═'.repeat(42)}\n\n`;
+  state.history.forEach(i => {
+    const spinner = i.spinner === 'napolee' ? '🩵 Napolee' : '💗 Fareedah';
+    const spins = i.spins > 1 ? ` (spun ${i.spins} times)` : '';
+    t += `Round ${i.round} — Spun by ${spinner}${spins}\nQ: ${i.q}\n🩵 Napolee: ${i.napolee}\n💗 Fareedah: ${i.fareedah}\n\n${'─'.repeat(42)}\n\n`;
+  });
+  const b = new Blob([t],{type:'text/plain'}), u = URL.createObjectURL(b);
+  const a = document.createElement('a'); a.href=u; a.download='napolee-fareedah-game.txt'; a.click();
+  URL.revokeObjectURL(u);
+}
+
+// ════════════════════════════════════════════════
+//  UTILS
+// ════════════════════════════════════════════════
+function shuffle(a) {
+  for (let i=a.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function confetti() {
+  const c=document.getElementById('cc'); c.innerHTML='';
+  const cols=['#f4a7c0','#e8799f','#fce4ee','#f9c6d4','#fff','#fdd5e4'];
+  for(let i=0;i<65;i++){
+    const el=document.createElement('div'); el.className='cp';
+    const sz=6+Math.random()*8;
+    el.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${cols[~~(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.4+Math.random()*2}s;animation-delay:${Math.random()*.4}s;`;
+    c.appendChild(el);
+  }
+  setTimeout(()=>c.innerHTML='',3200);
+}
+
+function toast(m) {
+  const t=document.getElementById('_t');
+  t.textContent=m; t.style.opacity='1';
+  clearTimeout(t._x); t._x=setTimeout(()=>t.style.opacity='0',2800);
+}
+
+// INIT
+window.addEventListener('DOMContentLoaded', () => {
+  drawWheel(0);
+  checkResume();
+});
+
+function toggleGuide() {
+  const body = document.getElementById('guideBody');
+  const btn = document.getElementById('guideToggle');
+  const open = body.classList.contains('open');
+  body.classList.toggle('open');
+  btn.textContent = open ? 'Show ▼' : 'Hide ▲';
+}
+</script>
+
+</body>
+</html>
